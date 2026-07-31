@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.dark body {
+  background-color: #0F1420;
+}
+
+/* A4 print sizing for printable documents (result sheets, assessment
+   sheets, etc.) — the ".a4-sheet" class gives an accurate on-screen A4
+   preview, and the @page rule locks the actual print output to A4. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .a4-sheet {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes fill {
+  0% { width: 0; }
+  60% { width: 70%; }
+  100% { width: 100%; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-logo-pulse { animation: logoPulse 2s ease-in-out infinite; }
+.animate-fill { animation: fill 2.5s ease-in-out forwards; }
+.animate-toast-in { animation: toastIn .3s ease; }
+.animate-fade-in-up { animation: fadeInUp .4s ease both; }
+
+/* Chart canvas containers need explicit relative sizing */
+.chart-box { position: relative; width: 100%; }
